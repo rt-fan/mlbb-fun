@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Wiki - Энциклопедия Mobile Legends</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --accent: #f59e0b;
+            --accent-blue: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--bg-card);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Banner */
+        .hero-banner {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 2px solid var(--accent);
+        }
+        .hero-banner h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero-banner p { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--bg-hover);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: var(--bg-main);
+            border-color: var(--accent);
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-img {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #334155, #1e293b);
+        }
+
+        .card-content { padding: 1.2rem; }
+        .card-content h3 { margin-bottom: 0.5rem; color: var(--accent); }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: var(--bg-main);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Item specific */
+        .item-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+        .stat { color: #4ade80; font-weight: bold; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            margin-top: 3rem;
+            border-top: 1px solid var(--bg-hover);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .hero-banner h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">MLBB WIKI</a>
+            <ul class="nav-links">
+                <li><a href="#heroes">Герои</a></li>
+                <li><a href="#items">Предметы</a></li>
+                <li><a href="#guides">Гайды</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-banner">
+            <h1>Добро пожаловать в базу знаний MLBB</h1>
+            <p>Все о героях, предметах, метах и стратегиях Mobile Legends: Bang Bang</p>
+        </div>
+
+        <section id="heroes">
+            <h2 class="section-title">Герои</h2>
+            <div class="filters" id="roleFilters">
+                <button class="filter-btn active" data-role="all">Все</button>
+                <button class="filter-btn" data-role="Танк">Танк</button>
+                <button class="filter-btn" data-role="Боец">Боец</button>
+                <button class="filter-btn" data-role="Ассасин">Ассасин</button>
+                <button class="filter-btn" data-role="Маг">Маг</button>
+                <button class="filter-btn" data-role="Стрелок">Стрелок</button>
+                <button class="filter-btn" data-role="Поддержка">Поддержка</button>
+            </div>
+            <div class="grid" id="heroesGrid">
+                <!-- Генерируется JS -->
+            </div>
+        </section>
+
+        <section id="items">
+            <h2 class="section-title">Предметы</h2>
+            <div class="grid" id="itemsGrid">
+                <!-- Генерируется JS -->
+            </div>
+        </section>
+
+        <section id="guides">
+            <h2 class="section-title">Гайды и Мета</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img">📖</div>
+                    <div class="card-content">
+                        <h3>Гайд по лесу (Jungle)</h3>
+                        <p>Как эффективно фармить, контролировать Черепаху и Лорда, и гангать линии.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">🗺️</div>
+                    <div class="card-content">
+                        <h3>Макро-игра и ротации</h3>
+                        <p>Понимание карты, тайминги объектов и правильные перемещения между линиями.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">⚔️</div>
+                    <div class="card-content">
+                        <h3>Сборки для Роута (Roam)</h3>
+                        <p>Лучшие предметы и эмблемы для саппортов в текущем патче.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MLBB Wiki. Неофициальный фан-сайт. Mobile Legends является торговой маркой Moonton.</p>
+    </footer>
+
+    <script>
+        // Данные
+        const heroes = [
+            { name: "Тигрил", role: "Танк", icon: "🛡️", desc: "Отличный инициатор с контролем толпы и защитой союзников." },
+            { name: "Чжоу", role: "Боец", icon: "👊", desc: "Универсальный боец с высоким уроном и способностью уклоняться." },
+            { name: "Линг", role: "Ассасин", icon: "🗡️", desc: "Мобильный убийца, игнорирующий рельеф карты." },
+            { name: "Кадита", role: "Маг", icon: "🌊", desc: "Контролирует зону боя, создавая непроходимые волны." },
+            { name: "Бьюн", role: "Стрелок", icon: "🏹", desc: "Мастер дальних атак с огромным уроном по одной цели." },
+            { name: "Эстес", role: "Поддержка", icon: "✨", desc: "Мощный хилер, способный массово восстанавливать здоровье команде." }
+        ];
+
+        const items = [
+            { name: "Клинок Корректоров", cat: "Физ. урон", icon: "⚔️", stats: "+60 Физ. Атака, +10% Пронз." },
+            { name: "Священная Булава", cat: "Маг. урон", icon: "🔮", stats: "+70 Маг. Атака, +10% Кулдаун" },
+            { name: "Доспех Анти-Магии", cat: "Защита", icon: "🛡️", stats: "+52 Физ. Защита, +36 Маг. Защита" },
+            { name: "Сапоги Мудреца", cat: "Обувь", icon: "👟", stats: "+40 Скорость, +15 Маг. Пронз." },
+            { name: "Клинок Охотника", cat: "Лес", icon: "🌲", stats: "+30 Физ. Атака, +15% Скор. атаки" }
+        ];
+
+        // Рендер героев
+        function renderHeroes(filter = 'all') {
+            const grid = document.getElementById('heroesGrid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? heroes : heroes.filter(h => h.role === filter);
+            
+            filtered.forEach(h => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="card-img">${h.icon}</div>
+                        <div class="card-content">
+                            <span class="badge">${h.role}</span>
+                            <h3>${h.name}</h3>
+                            <p>${h.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Рендер предметов
+        function renderItems() {
+            const grid = document.getElementById('itemsGrid');
+            items.forEach(i => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="card-img">${i.icon}</div>
+                        <div class="card-content">
+                            <span class="badge">${i.cat}</span>
+                            <h3>${i.name}</h3>
+                            <div class="item-stats">
+                                <span class="stat">${i.stats}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Обработчики фильтров
+        document.getElementById('roleFilters').addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-btn')) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                renderHeroes(e.target.dataset.role);
+            }
+        });
+
+        // Инициализация
+        renderHeroes();
+        renderItems();
+    </script>
+</body>
+</html>
